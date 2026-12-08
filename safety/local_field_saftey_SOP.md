@@ -13,7 +13,7 @@
 ## Day(s) Before
 
 - Fill out and submit a Field Safety Plan
-  - [This](https://drive.google.com/drive/folders/1pt1yxTRA-tq2JB5VL86Fu9HmtOA3-xuD) folder contains templates and a place to sumbit *(Field research safety plans → Tribble Lab)*
+  - [This](https://drive.google.com/drive/folders/1pt1yxTRA-tq2JB5VL86Fu9HmtOA3-xuD) folder contains templates and a place to submit *(Field research safety plans → Tribble Lab)*
 - Identify field partners if applicable
   - Clearly communicate who will be the point-person/decision-maker on the trip
 - Create a collecting plan (locations, species, etc.)
