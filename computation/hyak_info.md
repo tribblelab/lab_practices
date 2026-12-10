@@ -1,30 +1,9 @@
 # Info for shared computational resources on HYAK
 
-## Shared group software install / usage
+## Shared group software usage
 
-### CAPTUS
-
-[CAPTUS](https://github.com/edgardomortiz/captus) is a pipeline for assembling high-throughput sequencing reads.
-
-#### install 
-to be done ONCE: (already done by lauren 2026-08-18)
-```{bash}
-salloc --partition=cpu-g2 --cpus-per-task=1 --mem=10G --time=2:00:00
-module load conda
-conda create --prefix /gscratch/tribblelab/conda/captus \
-  -c bioconda -c conda-forge \
-  captus bbmap=39.80 salmon=1.10.3 mafft=7.526
-
-chmod -R g+rX /gscratch/tribblelab/conda/captus
-
-conda env export --prefix /gscratch/tribblelab/conda/captus --no-builds \
-  > /gscratch/tribblelab/conda/captus_environment.yml
-```
-here, I call an interactive node, load the `conda` module available on HYAK, then create the `captus` conda env.
-
-#### usage
-
-then to have your *own* conda env look in the right place (aka add it to its path):
+if going to use any of the shared lab conda envs below on Hyak, follow these instructions
+to have your *own* conda env look in the right place (aka add it to its path):
 1. `nano ~/.condarc`
 2. add lines
 ```
@@ -32,7 +11,10 @@ pkgs_dirs:
   - /gscratch/tribblelab/conda
 ```
 
-hereafter, to load in the `captus` conda env *interactively*:
+### CAPTUS
+[CAPTUS](https://github.com/edgardomortiz/captus) is a pipeline for assembling high-throughput sequencing reads.
+
+to load in the `captus` conda env *interactively*:
 ```{bash}
 salloc --partition=cpu-g2 --cpus-per-task=1 --mem=10G --time=2:00:00
 module load conda
@@ -49,9 +31,58 @@ conda activate /gscratch/tribblelab/conda/captus
 
 [GetOrganelle](https://github.com/kinggerm/getorganelle) is a pipeline for assembling organellar genomes (plastomes).
 
-#### install 
+to load in the `getorganelle` conda env *interactively*:
+```{bash}
+salloc --partition=cpu-g2 --cpus-per-task=1 --mem=10G --time=2:00:00
+module load conda
+conda activate /gscratch/tribblelab/conda/getorganelle
+```
 
-to be done ONCE: (already done by lauren 2026-11-18)
+or, in a script submitted via slurm, just add these lines:
+```{bash}
+module load conda
+conda activate /gscratch/tribblelab/conda/getorganelle
+```
+
+### Fast-Plast
+
+Fast-Plast is another plastome assembly tool.
+
+to load in the `fast-plast` conda env *interactively*:
+```{bash}
+salloc --partition=cpu-g2 --cpus-per-task=1 --mem=10G --time=2:00:00
+module load conda
+conda activate /gscratch/tribblelab/conda/fast-plast
+```
+
+or, in a script submitted via slurm, just add these lines:
+```{bash}
+module load conda
+conda activate /gscratch/tribblelab/conda/fast-plast
+```
+
+
+## Shared group software install
+
+### CAPTUS
+done by lauren 2026-08-18
+```{bash}
+salloc --partition=cpu-g2 --cpus-per-task=1 --mem=10G --time=2:00:00
+module load conda
+conda create --prefix /gscratch/tribblelab/conda/captus \
+  -c bioconda -c conda-forge \
+  captus bbmap=39.80 salmon=1.10.3 mafft=7.526
+
+chmod -R g+rX /gscratch/tribblelab/conda/captus
+
+conda env export --prefix /gscratch/tribblelab/conda/captus --no-builds \
+  > /gscratch/tribblelab/conda/captus_environment.yml
+```
+here, I call an interactive node, load the `conda` module available on HYAK, then create the `captus` conda env.
+
+### GetOrganelle
+
+done by lauren 2026-11-18:
 ```{bash}
 # Create the shared env. conda-forge goes first so libsqlite etc. resolve.
 conda create --prefix /gscratch/tribblelab/conda/getorganelle \
@@ -74,29 +105,35 @@ conda env export --prefix /gscratch/tribblelab/conda/getorganelle --no-builds \
   > /gscratch/tribblelab/conda/getorganelle_environment.yml
 ```
 
-#### usage
+### Fast-Plast
 
-if you haven't set up CAPTUS for your account, follow the same instructions as above to add
-`/gscratch/tribblelab/conda` to your $PATH:
-
-1. `nano ~/.condarc`
-2. add lines
-```
-pkgs_dirs:
-  - /gscratch/tribblelab/conda
-```
-
-hereafter, to load in the `getorganelle` conda env *interactively*:
+done by lauren 2026-12-10:
 ```{bash}
+cd /gscratch/tribblelab/conda
+git clone https://github.com/mrmckain/Fast-Plast.git
 salloc --partition=cpu-g2 --cpus-per-task=1 --mem=10G --time=2:00:00
 module load conda
-conda activate /gscratch/tribblelab/conda/getorganelle
-```
+conda env create
+    --prefix /gscratch/tribblelab/conda/fast-plast
+    --file /gscratch/tribblelab/conda/Fast-Plast/environment.yml
 
-or, in a script submitted via slurm, just add these lines:
-```{bash}
-module load conda
-conda activate /gscratch/tribblelab/conda/getorganelle
+cd Fast-Plast/afin
+make
+
+cd ..
+bin/fetch_plastome_db.sh
+
+conda activate /gscratch/tribblelab/conda/fast-plast
+
+conda env export \
+   --prefix /gscratch/tribblelab/conda/fast-plast \
+   --no-builds \
+   > /gscratch/tribblelab/conda/fast-plast_environment.yml
+
+chgrp -R tribblelab fast-plast
+chgrp -R tribblelab Fast-Plast/
+chmod -R g+rX fast-plast
+chmod -R g+rX Fast-Plast/
 ```
 
 ## Storage on HYAK
