@@ -8,6 +8,41 @@ Other lab meetings rotate between individual updates (plan on roughly 5 minutes 
 - guest speaker from UW or elsewhere
 - alternative career path discussions/ guests
 
+## Lab meeting agenda: Winter 2027
+Wednesdays 9:30am -- 10:30am in LSB 501
+
+### January 6, 2027
+Agenda: figure out schedule for quarter, etc.
+
+### January 13, 2027
+Agenda: 
+
+### January 20, 2027
+Agenda: 
+
+### January 27, 2027
+Agenda: 
+
+### February 3, 2027
+Agenda: 
+
+Carrie & Ash back from the field!
+
+### February 10, 2027
+Agenda: 
+
+### February 17, 2027
+Agenda: 
+
+### February 24, 2027
+Agenda: 
+
+### March 3, 2027
+Agenda: 
+
+### March 10, 2027
+Agenda: 
+
 ## Lab meeting agenda: Fall 2026
 Thursdays 8:00 am -- 9:00 am in LSB 501
 
