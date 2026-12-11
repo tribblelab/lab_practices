@@ -46,7 +46,7 @@ conda activate /gscratch/tribblelab/conda/getorganelle
 
 ### Fast-Plast
 
-Fast-Plast is another plastome assembly tool.
+[Fast-Plast](https://github.com/mrmckain/Fast-Plast) is another plastome assembly tool.
 
 to load in the `fast-plast` conda env *interactively*:
 ```{bash}
